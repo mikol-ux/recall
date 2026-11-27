@@ -1,0 +1,16 @@
+# Use this from Milestone 3 onward (requires Docker Desktop).
+# Until then, `npm run db:start` runs an embedded Postgres instead.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: recall
+      POSTGRES_PASSWORD: recall
+      POSTGRES_DB: recall
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

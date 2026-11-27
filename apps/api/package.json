@@ -1,0 +1,19 @@
+{
+  "name": "@recall/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@recall/db": "*",
+    "fastify": "^5.12.8",
+    "kysely": "^0.29.9",
+    "zod": "^3.25.76"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

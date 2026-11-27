@@ -1,0 +1,19 @@
+{
+  "name": "@recall/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/start.ts",
+    "migrate": "tsx src/migrate-cli.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "embedded-postgres": "^18.7.0-beta.19",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1"
+  }
+}
