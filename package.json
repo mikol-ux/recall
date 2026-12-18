@@ -9,13 +9,19 @@
   "scripts": {
     "db:start": "npm run start -w @recall/db",
     "db:migrate": "npm run migrate -w @recall/db",
+    "db:seed": "npm run seed -w @recall/db",
     "dev": "npm run dev -w @recall/api",
+    "dev:worker": "npm run dev -w @recall/worker",
+    "start": "npm run start -w @recall/api",
+    "start:worker": "npm run start -w @recall/worker",
     "test": "npm run test -w @recall/api",
+    "test:all": "npm run test -w @recall/shared && npm run test -w @recall/ai && npm run test -w @recall/api",
     "typecheck": "npm run typecheck --workspaces"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"

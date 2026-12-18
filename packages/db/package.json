@@ -9,6 +9,7 @@
   "scripts": {
     "start": "tsx src/start.ts",
     "migrate": "tsx src/migrate-cli.ts",
+    "seed": "tsx src/seed.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
