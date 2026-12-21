@@ -140,7 +140,7 @@ export function AuthView({ api, onAuthenticated }: Props) {
 									id="auth-slug"
 									className="input mono"
 									required
-									pattern="[a-z0-9-]{3,40}"
+									pattern="[a-z0-9\-]{3,40}"
 									placeholder="acme"
 									value={orgSlug}
 									onChange={(e) => setOrgSlug(e.target.value.toLowerCase())}
