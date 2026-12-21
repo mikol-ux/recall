@@ -52,6 +52,7 @@ npm install
 npm run db:start      # Terminal 1: starts embedded PostgreSQL on port 5432
 npm run db:migrate    # Terminal 2: runs migrations 001..007
 npm run dev           # Starts API on http://localhost:3000 (Swagger UI at /docs)
+npm run dev:web       # Terminal 3: starts React UI on http://localhost:5173
 npm run test:all      # Runs all unit + real-Postgres integration tests
 ```
 
@@ -83,6 +84,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 recall/
 ├─ apps/
 │  ├─ api/               # Fastify HTTP + SSE + WebSocket + Swagger + Prometheus
+│  ├─ web/               # React + Vite UI (Documents, Hybrid Search, SSE Chat, WebSockets, API Keys, Webhooks)
 │  └─ worker/            # Dedicated BullMQ ingestion, webhook & outbox relay worker
 ├─ packages/
 │  ├─ db/                # Kysely schema, migrations 001..007, read-replica cluster, seed
