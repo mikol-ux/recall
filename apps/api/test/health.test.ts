@@ -12,12 +12,13 @@ describe("health, observability, and OpenAPI docs", () => {
 		await t.close();
 	});
 
-	it("returns healthy and ready with request correlation headers", async () => {
+	it("returns healthy and ready with request correlation and Helmet security headers", async () => {
 		const health = await t.app.inject({ method: "GET", url: "/health" });
 		expect(health.statusCode).toBe(200);
 		expect(health.json().status).toBe("ok");
 		expect(health.headers["x-request-id"]).toBeTruthy();
 		expect(health.headers["x-trace-id"]).toBeTruthy();
+		expect(health.headers["x-content-type-options"]).toBe("nosniff");
 
 		const ready = await t.app.inject({ method: "GET", url: "/ready" });
 		expect(ready.statusCode).toBe(200);

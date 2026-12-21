@@ -54,12 +54,23 @@ npm run test:all      # Runs all unit + real-Postgres integration tests
 
 Without `OPENAI_API_KEY`, `REDIS_URL`, or `S3_ENDPOINT`, Recall automatically uses clean local adapters (deterministic feature-hash embeddings, grounded extractive RAG streaming, in-memory cache/rate limiter/event bus, and `.storage/` disk uploads) so every feature works end-to-end offline.
 
-## Full Distributed Stack (Docker Compose)
+## Full Distributed Stack (Local Docker)
 
 ```bash
 docker compose up --build
 ```
 Starts Postgres (`pgvector/pgvector:pg17`), PgBouncer, Redis, MinIO, 2 API instances (`api-1`, `api-2`) behind **Nginx** on `http://localhost:8080`, dedicated BullMQ **Worker**, **Prometheus** (`:9090`), and **Grafana** (`:3001`, `admin`/`admin`). Add `--profile streaming` to also start Redpanda (Kafka-compatible).
+
+## Self-Hosting on a Cloud VPS (Production + Auto-HTTPS)
+
+Point a DNS `A` record (e.g. `api.yourdomain.com`) at your VPS, fill `.env` with strong secrets (`DOMAIN`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `MINIO_ROOT_PASSWORD`, `GRAFANA_PASSWORD`, `JWT_SECRET` 32+ chars, `CORS_ORIGINS`), and run:
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+- **Caddy** handles automatic Let's Encrypt HTTPS/TLS, HTTP/3, load balancing across `api-1`/`api-2`, SSE flushing, and WebSockets (`wss://`), and blocks public access to `/metrics`.
+- Postgres, PgBouncer, Redis (password-protected), MinIO, and Prometheus stay strictly on the private Docker `internal` network with zero public ports.
+- Grafana binds to `127.0.0.1:3001` only — open it via SSH tunnel (`ssh -L 3001:localhost:3001 user@your-vps`).
 
 ---
 

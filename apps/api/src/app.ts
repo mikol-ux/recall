@@ -1,3 +1,5 @@
+import cors from "@fastify/cors";
+import helmet from "@fastify/helmet";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import websocket from "@fastify/websocket";
@@ -69,6 +71,8 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
 			options.config?.LOG_LEVEL ??
 			"info",
 		INSTANCE_ID: options.config?.INSTANCE_ID ?? "api-1",
+		TRUST_PROXY: options.config?.TRUST_PROXY ?? true,
+		CORS_ORIGINS: options.config?.CORS_ORIGINS,
 		DATABASE_URL:
 			options.config?.DATABASE_URL ??
 			"postgres://recall:recall@localhost:5432/recall",
@@ -100,6 +104,7 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
 
 	const app = Fastify({
 		logger: { level: config.LOG_LEVEL },
+		trustProxy: config.TRUST_PROXY,
 		genReqId: () => crypto.randomUUID(),
 	});
 
@@ -157,6 +162,29 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
 	app.decorate("realtime", realtime);
 	app.decorate("jobs", jobs);
 	app.decorate("metrics", metrics);
+
+	await app.register(helmet, {
+		// Allow Swagger UI assets on /docs while enforcing standard security headers
+		contentSecurityPolicy: false,
+	});
+
+	const allowedOrigins = config.CORS_ORIGINS
+		? config.CORS_ORIGINS.split(",")
+				.map((o) => o.trim())
+				.filter(Boolean)
+		: null;
+
+	await app.register(cors, {
+		origin: allowedOrigins ?? config.NODE_ENV !== "production",
+		credentials: true,
+		exposedHeaders: [
+			"x-request-id",
+			"x-trace-id",
+			"x-ratelimit-limit",
+			"x-ratelimit-remaining",
+			"retry-after",
+		],
+	});
 
 	await app.register(swagger, {
 		openapi: {
