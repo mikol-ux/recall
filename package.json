@@ -1,7 +1,31 @@
 {
   "name": "recall",
+  "version": "1.0.0",
+  "description": "Open-source, self-hostable multi-tenant AI knowledge & RAG platform built with TypeScript, Fastify, PostgreSQL, Redis, and BullMQ.",
+  "license": "MIT",
   "private": true,
   "type": "module",
+  "homepage": "https://github.com/mikol-ux/recall#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikol-ux/recall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mikol-ux/recall/issues"
+  },
+  "keywords": [
+    "rag",
+    "ai",
+    "typescript",
+    "fastify",
+    "postgresql",
+    "pgvector",
+    "redis",
+    "bullmq",
+    "multi-tenant",
+    "self-hosted",
+    "system-design"
+  ],
   "workspaces": [
     "apps/*",
     "packages/*"

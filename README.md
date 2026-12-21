@@ -1,6 +1,9 @@
-# Recall — Multi-Tenant AI Knowledge Platform
+# Recall — Open-Source Multi-Tenant AI Knowledge Platform
 
-A production-style TypeScript backend & system design platform where teams upload documents and chat with them using hybrid RAG, streaming SSE, real-time WebSockets, distributed rate limiting, signed webhooks, and full observability.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/mikol-ux/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/mikol-ux/recall/actions/workflows/ci.yml)
+
+A self-hostable, open-source TypeScript backend & system design platform where teams upload documents and chat with them using hybrid RAG, streaming SSE, real-time WebSockets, distributed rate limiting, signed webhooks, and full observability.
 
 ---
 
@@ -107,3 +110,13 @@ recall/
 | RAG Chat | `POST/GET /api/v1/workspaces/:workspaceId/chat/sessions`, `GET /api/v1/chat/sessions/:id/messages`, `POST /api/v1/workspaces/:workspaceId/chat` (JSON or SSE) |
 | Webhooks | `POST/GET/DELETE /api/v1/organizations/:orgId/webhooks`, `GET .../webhooks/:id/deliveries` |
 | Real-time | `GET /api/v1/workspaces/:workspaceId/ws` (WebSocket) |
+
+---
+
+## Contributing & Community
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and PR guidelines, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards, and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## License
+
+Released under the [MIT License](LICENSE).
